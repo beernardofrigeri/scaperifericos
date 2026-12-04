@@ -114,7 +114,7 @@ function inicializarModalSecreto() {
 
     const abrirModal = async () => {
         if (await verificarSessaoAdmin()) {
-            window.location.href = 'html/admin.html';
+            window.location.href = 'frontend/html/admin.html';
             return;
         }
         errorEl.textContent = '';
@@ -142,7 +142,7 @@ function inicializarModalSecreto() {
         errorEl.textContent = '';
         try {
             await autenticarSenhaAdmin(input.value);
-            window.location.href = 'html/admin.html';
+            window.location.href = 'frontend/html/admin.html';
         } catch (err) {
             errorEl.textContent = err instanceof TypeError
                 ? 'Não foi possível conectar ao servidor (localhost:3000).'
@@ -184,7 +184,7 @@ async function inicializarPaginaAdmin() {
 
     logoutBtn?.addEventListener('click', async () => {
         await encerrarSessaoAdmin();
-        window.location.href = '../index.html';
+        window.location.href = '../../index.html';
     });
 }
 
