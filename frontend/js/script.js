@@ -425,3 +425,114 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+// Área de cadastro de usuário no canto superior direito (somente frontend)
+function inicializarCadastroUsuario() {
+    const header = document.querySelector('header');
+    if (!header || document.getElementById('user-register-btn')) return;
+
+    const authArea = document.createElement('div');
+    authArea.className = 'user-auth-area';
+    authArea.innerHTML = `
+        <button type="button" id="user-register-btn" class="user-register-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <line x1="19" y1="8" x2="19" y2="14"/>
+                <line x1="22" y1="11" x2="16" y2="11"/>
+            </svg>
+            <span>Cadastrar-se</span>
+        </button>
+    `;
+    header.appendChild(authArea);
+
+    const modal = document.createElement('div');
+    modal.id = 'user-register-modal';
+    modal.className = 'admin-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'register-modal-title');
+    modal.hidden = true;
+    modal.innerHTML = `
+        <div class="admin-modal-card">
+            <button type="button" id="register-modal-close" class="admin-modal-close" aria-label="Fechar">&times;</button>
+            <h3 id="register-modal-title">Criar Conta</h3>
+            <p class="admin-modal-subtitle">Preencha seus dados para se cadastrar na SCA Periféricos.</p>
+            <form id="user-register-form" class="register-form">
+                <div class="register-field">
+                    <label for="reg-nome">Nome completo</label>
+                    <input type="text" id="reg-nome" name="nome_usuario" placeholder="Seu nome" required autocomplete="name">
+                </div>
+                <div class="register-field">
+                    <label for="reg-email">E-mail</label>
+                    <input type="email" id="reg-email" name="email_usuario" placeholder="seuemail@exemplo.com" required autocomplete="email">
+                </div>
+                <div class="register-field">
+                    <label for="reg-senha">Senha</label>
+                    <input type="password" id="reg-senha" name="senha_usuario" placeholder="Mínimo 6 caracteres" minlength="6" required autocomplete="new-password">
+                </div>
+                <div class="register-field">
+                    <label for="reg-confirmar">Confirmar senha</label>
+                    <input type="password" id="reg-confirmar" placeholder="Repita a senha" minlength="6" required autocomplete="new-password">
+                </div>
+                <p id="register-feedback" class="register-feedback" role="alert"></p>
+                <button type="submit" class="admin-modal-submit">Cadastrar</button>
+            </form>
+        </div>
+    `;
+    document.body.appendChild(modal);
+
+    const openBtn = document.getElementById('user-register-btn');
+    const closeBtn = document.getElementById('register-modal-close');
+    const form = document.getElementById('user-register-form');
+    const nomeInput = document.getElementById('reg-nome');
+    const emailInput = document.getElementById('reg-email');
+    const senhaInput = document.getElementById('reg-senha');
+    const confirmarInput = document.getElementById('reg-confirmar');
+    const feedback = document.getElementById('register-feedback');
+
+    const abrirModal = () => {
+        feedback.textContent = '';
+        feedback.className = 'register-feedback';
+        form.reset();
+        modal.hidden = false;
+        nomeInput.focus();
+    };
+
+    const fecharModal = () => {
+        modal.hidden = true;
+    };
+
+    openBtn.addEventListener('click', abrirModal);
+    closeBtn.addEventListener('click', fecharModal);
+    modal.addEventListener('click', (event) => {
+        if (event.target === modal) fecharModal();
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !modal.hidden) fecharModal();
+    });
+
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        feedback.className = 'register-feedback';
+
+        const nome = nomeInput.value.trim();
+        const email = emailInput.value.trim();
+        const senha = senhaInput.value;
+        const confirmar = confirmarInput.value;
+
+        if (senha !== confirmar) {
+            feedback.textContent = 'As senhas não coincidem.';
+            feedback.classList.add('error');
+            confirmarInput.focus();
+            return;
+        }
+
+        // TODO: integrar com a rota POST /usuarios no backend futuramente
+        feedback.textContent = `Cadastro de ${nome} validado! (Integração com o backend pendente)`;
+        feedback.classList.add('success');
+        form.reset();
+    });
+}
+
+document.addEventListener('DOMContentLoaded', inicializarCadastroUsuario);

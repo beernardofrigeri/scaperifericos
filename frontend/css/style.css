@@ -1371,6 +1371,78 @@ footer p {
     padding: 8px 12px;
     margin-top: 0;
 }
+.admin-panel-description {
+    margin: -2px 0 18px;
+    color: var(--cinza-texto);
+    font-size: 14px;
+}
+.admin-product-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+.admin-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.admin-form-field-wide {
+    grid-column: 1 / -1;
+}
+.admin-form-field label {
+    color: var(--preto);
+    font-size: 14px;
+    font-weight: 600;
+}
+.admin-form-field input,
+.admin-form-field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #d1d5db;
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--preto);
+    font: inherit;
+    resize: vertical;
+}
+.admin-form-field input:focus,
+.admin-form-field textarea:focus {
+    outline: none;
+    border-color: var(--azul);
+}
+.admin-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+}
+.admin-form-submit {
+    background: var(--azul);
+    color: #ffffff;
+    border: 2px solid var(--azul);
+}
+.admin-form-submit:hover {
+    background: transparent;
+    color: var(--azul);
+}
+.admin-form-reset {
+    background: transparent;
+    color: var(--cinza-texto);
+    border: 2px solid #d1d5db;
+}
+.admin-form-reset:hover {
+    border-color: var(--preto);
+    color: var(--preto);
+}
+.admin-form-status {
+    grid-column: 1 / -1;
+    min-height: 20px;
+    margin: 0;
+    color: #16794c;
+    font-size: 14px;
+    font-weight: 600;
+}
 .admin-table-actions {
     margin-bottom: 14px;
 }
@@ -1401,3 +1473,110 @@ footer p {
     text-decoration: underline;
 }
 
+/* Área de cadastro do usuário no canto superior direito */
+.user-auth-area {
+    grid-column: 3;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-register-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--azul);
+    color: #ffffff;
+    border: 2px solid var(--azul);
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 200ms ease, color 200ms ease, transform 120ms ease;
+}
+
+.user-register-btn:hover {
+    background-color: transparent;
+    color: var(--azul);
+}
+
+.user-register-btn svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+.register-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.register-field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--preto);
+}
+
+.register-field input {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 15px;
+    font-family: inherit;
+    border: 2px solid #d1d5db;
+    border-radius: 8px;
+}
+
+.register-field input:focus {
+    outline: none;
+    border-color: var(--azul);
+}
+
+.register-feedback {
+    min-height: 18px;
+    margin: 0;
+    font-size: 14px;
+    text-align: center;
+}
+
+.register-feedback.error {
+    color: var(--vermelho);
+}
+
+.register-feedback.success {
+    color: #16803c;
+}
+
+@media (max-width: 900px) {
+    .user-auth-area {
+        grid-column: auto;
+        justify-self: center;
+    }
+}
+
+
+@media (max-width: 640px) {
+    .admin-product-form {
+        grid-template-columns: 1fr;
+    }
+    .admin-form-field-wide,
+    .admin-form-actions,
+    .admin-form-status {
+        grid-column: auto;
+    }
+}
