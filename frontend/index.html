@@ -26,8 +26,6 @@
 </header>
     <main>
         <h1>Promoções atuais de 50% off!</h1>
-        <section class="area_principal area-home">
-        </section>
         <div class="secao-lado-a-lado">
                 <div class="coluna-confianca">
                     <div class="banner-confianca">
@@ -141,7 +139,21 @@
     </main>
     <footer>
             <p>&copy; Desenvolvido por Bernardo Girardi Frigeri - Senac 2026</p>
+            <button type="button" id="admin-secret-btn" class="admin-secret-btn" aria-label="Acesso administrativo" title="Área restrita">•</button>
     </footer>
+    <div id="admin-login-modal" class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title" hidden>
+        <div class="admin-modal-card">
+            <button type="button" id="admin-modal-close" class="admin-modal-close" aria-label="Fechar">&times;</button>
+            <h3 id="admin-modal-title">Acesso Restrito</h3>
+            <p class="admin-modal-subtitle">Informe a senha de administrador para continuar.</p>
+            <form id="admin-login-form">
+                <input type="password" id="admin-password-input" placeholder="Senha de administrador" required autocomplete="current-password">
+                <p id="admin-login-error" class="admin-login-error" role="alert"></p>
+                <button type="submit" class="admin-modal-submit">Entrar</button>
+            </form>
+        </div>
+    </div>
 <script src="js/script.js"></script>
+<script src="js/admin.js"></script>
 </body>
 </html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Administração - SCA Periféricos</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" type="image/png" href="../img/logo_referencia.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <img src="../img/saocarloslogo.png" alt="Logo" width="150" height="75">
+        <nav>
+            <ul>
+                <li><a href="../index.html">Início</a></li>
+                <li><a href="teclados.html">Teclados</a></li>
+                <li><a href="mouses.html">Mouses</a></li>
+                <li><a href="fones.html">Fones de Ouvido</a></li>
+                <li><a href="contato.html">Contato</a></li>
+                <li><a href="carrinho.html" id="carrinho-conf"><img src="../img/seguro.png" alt="Carrinho de Compras" width="25" height="25"></a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>Painel Administrativo</h1>
+
+        <section id="admin-gate" class="admin-gate-card" hidden>
+            <h2>Acesso Restrito</h2>
+            <p class="admin-modal-subtitle">Informe a senha de administrador para acessar esta área.</p>
+            <form id="admin-gate-form">
+                <input type="password" id="admin-gate-password" placeholder="Senha de administrador" required autocomplete="current-password">
+                <p id="admin-gate-error" class="admin-login-error" role="alert"></p>
+                <button type="submit" class="admin-modal-submit">Entrar</button>
+            </form>
+            <a href="../index.html" class="admin-back-link">Voltar para a loja</a>
+        </section>
+
+        <div id="admin-content" class="admin-container" hidden>
+            <div class="admin-toolbar">
+                <p>Sessão administrativa ativa.</p>
+                <button type="button" id="admin-logout-btn" class="admin-logout-btn">Sair</button>
+            </div>
+
+            <section class="admin-grid">
+                <div class="admin-card">
+                    <span class="admin-badge">Ativo</span>
+                    <h3>Categorias no BD</h3>
+                    <p>Consulta direta das categorias cadastradas no banco de dados.</p>
+                </div>
+                <div class="admin-card">
+                    <span class="admin-badge">Em breve</span>
+                    <h3>Alteração de Produtos</h3>
+                    <p>Espaço reservado para edição de preços, estoque e detalhes dos periféricos.</p>
+                </div>
+                <div class="admin-card">
+                    <span class="admin-badge">Em breve</span>
+                    <h3>Cadastros e Contas</h3>
+                    <p>Futuro gerenciamento de usuários, contas e permissões de acesso.</p>
+                </div>
+            </section>
+
+            <section class="consulta-categorias admin-panel-card">
+                <h2>Consultar categorias</h2>
+                <div class="admin-table-actions">
+                    <button id="botao" type="button" onclick="ListarCategorias()">Listar Categorias</button>
+                </div>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Nome da Categoria:</th>
+                            <th>ID Categoria:</th>
+                            <th>ID Raiz:</th>
+                        </tr>
+                    </thead>
+                    <tbody id="categorias" aria-live="polite">
+
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="consulta-produtos admin-panel-card">
+                <h2>Consultar produtos</h2>
+                <div class="admin-table-actions">
+                    <button id="botao-produtos" type="button" onclick="ListarProdutos()">Listar Produtos</button>
+                </div>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Nome do Produto:</th>
+                            <th>Preço:</th>
+                            <th>Quantidade:</th>
+                            <th>ID Produto:</th>
+                            <th>ID Categoria:</th>
+                        </tr>
+                    </thead>
+                    <tbody id="produtos" aria-live="polite">
+
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="consulta-usuarios admin-panel-card">
+                <h2>Consultar usuários</h2>
+                <div class="admin-table-actions">
+                    <button id="botao-usuarios" type="button" onclick="ListarUsuarios()">Listar Usuários</button>
+                </div>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Nome do Usuário:</th>
+                            <th>E-mail:</th>
+                            <th>Tipo:</th>
+                            <th>ID Usuário:</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usuarios" aria-live="polite">
+
+                    </tbody>
+                </table>
+            </section>
+        </div>
+    </main>
+    <footer>
+        <p>&copy; Desenvolvido por Bernardo Girardi Frigeri - Senac 2026</p>
+    </footer>
+    <script src="../js/admin.js"></script>
+</body>
+</html>
